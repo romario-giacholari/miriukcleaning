@@ -11,549 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
-    <style>
-      :root {
-        --brand: #1b7f8d;
-        --brand-dark: #125d6d;
-        --brand-soft: #eaf7fa;
-        --accent: #f5c77f;
-        --text: #1f2a37;
-        --muted: #586571;
-        --light: #f7f9fb;
-        --white: #ffffff;
-        --shadow: 0 18px 50px rgba(14, 49, 61, 0.12);
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(180deg, #f4f9fb 0%, #edf5f7 100%);
-        color: var(--text);
-        font-size: 1.05rem;
-        line-height: 1.65;
-      }
-
-      .hero-box {
-        background: linear-gradient(135deg, rgba(27, 127, 141, 0.96), rgba(15, 88, 107, 0.96));
-        color: var(--white);
-        border-radius: 22px;
-        box-shadow: 0 20px 40px rgba(19, 65, 77, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        overflow: hidden;
-      }
-
-      .brand-logo-wrap {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        margin-bottom: 1.2rem;
-      }
-
-      .brand-logo {
-        display: block;
-        width: 100%;
-        max-width: 220px;
-        height: auto;
-        border-radius: 999px;
-        box-shadow: 0 12px 26px rgba(10, 33, 40, 0.2);
-        margin: 0 auto;
-      }
-
-      .about-photo-wrap {
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-        min-height: 360px;
-        overflow: hidden;
-        border-radius: 18px;
-        background: linear-gradient(160deg, var(--brand-soft), rgba(245, 199, 127, 0.24));
-      }
-
-      .about-photo {
-        display: block;
-        width: 100%;
-        max-height: 460px;
-        object-fit: contain;
-        object-position: center bottom;
-      }
-
-      .hero-tag {
-        display: inline-flex;
-        padding: 0.5rem 0.9rem;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 999px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        font-size: 0.7rem;
-        font-weight: 700;
-      }
-
-      .title {
-        color: var(--text);
-      }
-
-      .hero-title {
-        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-        font-size: 2.8rem;
-        line-height: 1.15;
-        color: var(--white);
-        font-weight: 800;
-        letter-spacing: -0.04em;
-      }
-
-      .hero-subtitle {
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 1.1rem;
-        line-height: 1.7;
-        max-width: 42rem;
-      }
-
-      .buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-
-      .button-primary {
-        background: var(--accent);
-        border: none;
-        color: var(--text);
-        font-weight: 800;
-        border-radius: 12px;
-        padding: 1.15rem 2rem;
-        box-shadow: 0 10px 24px rgba(245, 199, 127, 0.38);
-        min-width: 220px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .button-primary:hover,
-      .button-primary:focus {
-        background: #efba5f;
-        color: var(--text);
-        transform: translateY(-1px);
-      }
-
-      .button-secondary {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        color: var(--white);
-        font-weight: 800;
-        border-radius: 12px;
-        padding: 1.15rem 2rem;
-        min-width: 220px;
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-
-      .button-secondary:hover,
-      .button-secondary:focus {
-        background: rgba(255, 255, 255, 0.14);
-        color: var(--white);
-      }
-
-      .feature-box,
-      .service-card,
-      .contact-card {
-        background: var(--white);
-        border-radius: 10px;
-        box-shadow: var(--shadow);
-      }
-
-      .section-shell {
-        background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(246,250,251,0.9));
-        border: 1px solid rgba(27, 127, 141, 0.08);
-        border-radius: 18px;
-        padding: 2rem;
-        box-shadow: 0 18px 30px rgba(16, 50, 59, 0.04);
-      }
-
-      .feature-box {
-        padding: 1.6rem;
-        border: 1px solid rgba(27, 127, 141, 0.08);
-      }
-
-      .feature-icon {
-        width: 3rem;
-        height: 3rem;
-        border-radius: 14px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--brand-soft);
-        color: var(--brand-dark);
-        font-size: 1.4rem;
-        margin-bottom: 1rem;
-      }
-
-      .section-title {
-        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-        font-size: 2.2rem;
-        line-height: 1.25;
-        font-weight: 800;
-        color: var(--text);
-        letter-spacing: -0.03em;
-      }
-
-      .service-card {
-        padding: 1.6rem 1.5rem;
-        height: 100%;
-        border: 1px solid rgba(31, 42, 55, 0.06);
-        border-left: 4px solid var(--brand);
-        background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(234,247,250,0.9));
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .service-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 28px rgba(19, 67, 78, 0.12);
-      }
-
-      .service-card h3 {
-        color: var(--text);
-        font-size: 1.25rem;
-        font-weight: 800;
-        margin-bottom: 0.75rem;
-      }
-
-      .service-card p {
-        color: var(--muted);
-        line-height: 1.7;
-        margin-bottom: 0;
-      }
-
-      .benefit-list {
-        list-style: none;
-        padding: 0;
-        margin: 1.5rem 0 0;
-        display: grid;
-        gap: 1rem;
-      }
-
-      .benefit-list li {
-        position: relative;
-        padding: 1.05rem 1.1rem 1.05rem 3.4rem;
-        background: linear-gradient(135deg, #ffffff, #edf8fa);
-        border: 1px solid rgba(27, 127, 141, 0.12);
-        border-left: 5px solid var(--brand);
-        border-radius: 12px;
-        color: var(--text);
-        font-size: 1.05rem;
-        font-weight: 800;
-        box-shadow: 0 10px 22px rgba(18, 93, 109, 0.06);
-        line-height: 1.45;
-      }
-
-      .benefit-list li::before {
-        content: "✓";
-        position: absolute;
-        left: 1rem;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 1.9rem;
-        height: 1.9rem;
-        border-radius: 50%;
-        background: var(--brand-dark);
-        color: var(--white);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.85rem;
-        font-weight: 900;
-        box-shadow: 0 6px 16px rgba(18, 93, 109, 0.2);
-      }
-
-      .booking-panel {
-        background: linear-gradient(135deg, rgba(15, 90, 104, 0.96), rgba(27, 127, 141, 0.96));
-        border-radius: 18px;
-        padding: 2rem;
-        color: var(--white);
-        box-shadow: var(--shadow);
-      }
-
-      .booking-panel .title,
-      .booking-panel p,
-      .booking-panel .detail-label,
-      .booking-panel .contact-link {
-        color: var(--white);
-      }
-
-      .booking-panel .detail-label {
-        opacity: 0.9;
-      }
-
-      .booking-panel .contact-link:hover {
-        color: #dff7fb;
-      }
-
-      .badge {
-        display: inline-block;
-        background: var(--brand-soft);
-        color: var(--brand-dark);
-        border-radius: 999px;
-        padding: 0.35rem 0.8rem;
-        font-weight: 700;
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .contact-card {
-        padding: 2rem;
-        border: 1px solid rgba(18, 93, 109, 0.08);
-      }
-
-      .contact-link {
-        color: var(--brand-dark);
-        font-weight: 800;
-      }
-
-      .contact-link:hover {
-        color: var(--brand);
-      }
-
-      .detail-label {
-        color: var(--text);
-        font-weight: 800;
-      }
-
-      .contact-card strong,
-      .contact-card .detail-label,
-      .content strong,
-      .content p strong {
-        color: var(--text) !important;
-      }
-
-      .content p,
-      .content li {
-        color: var(--text);
-      }
-
-      .mini-stat {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.8rem 1rem;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 999px;
-        color: var(--white);
-        font-weight: 800;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-      }
-
-      .mini-stat strong {
-        color: var(--white);
-        font-size: 1.1rem;
-      }
-
-      .mini-stat span:first-child {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.6rem;
-        height: 1.6rem;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.15);
-        color: var(--white);
-        font-size: 0.95rem;
-        font-weight: 900;
-      }
-
-      .availability-box {
-        background: linear-gradient(135deg, rgba(27, 127, 141, 0.08), rgba(245, 199, 127, 0.12));
-        border: 1px solid rgba(27, 127, 141, 0.12);
-        border-radius: 16px;
-        padding: 1rem 1.1rem;
-      }
-
-      .availability-label {
-        color: var(--text);
-        font-weight: 800;
-        margin-bottom: 0.75rem;
-      }
-
-      .availability-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .availability-tags span {
-        display: inline-block;
-        background: var(--white);
-        color: var(--text);
-        border-radius: 999px;
-        padding: 0.38rem 0.7rem;
-        font-size: 0.82rem;
-        font-weight: 700;
-        border: 1px solid rgba(18, 93, 109, 0.1);
-      }
-
-      .google-map-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: rgba(18, 93, 109, 0.08);
-        color: var(--brand-dark);
-        border-radius: 999px;
-        padding: 0.6rem 0.9rem;
-        font-weight: 700;
-        margin-top: 1rem;
-      }
-
-      .footer-shell {
-        background: linear-gradient(135deg, #153746 0%, #1d4658 100%);
-        color: rgba(255,255,255,0.8);
-        border-radius: 20px 20px 0 0;
-        border-top: 1px solid rgba(255,255,255,0.08);
-        box-shadow: 0 -18px 40px rgba(18, 52, 60, 0.08);
-      }
-
-      .footer-brand {
-        display: inline-block;
-        font-size: 1.2rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: var(--white);
-        margin-bottom: 0.25rem;
-      }
-
-      .footer-tagline {
-        color: rgba(255,255,255,0.7);
-        margin-bottom: 0;
-      }
-
-      .footer-contact {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-
-      .footer-contact a {
-        color: var(--white);
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      .footer-contact a:hover {
-        color: #dff7fb;
-      }
-
-      .footer-social-links {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        margin-left: 0.5rem;
-      }
-
-      .footer-social-links a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2.5rem;
-        height: 2.5rem;
-        border: 1px solid rgba(255,255,255,0.28);
-        border-radius: 50%;
-        color: var(--white);
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-
-      .footer-social-links a:hover {
-        background: rgba(255,255,255,0.14);
-        color: var(--white);
-        transform: translateY(-2px);
-      }
-
-      .footer-social-links svg {
-        width: 1.25rem;
-        height: 1.25rem;
-        fill: currentColor;
-      }
-
-      .footer-social-links .instagram-icon {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .footer-divider {
-        color: rgba(255,255,255,0.35);
-      }
-
-      a:focus-visible,
-      button:focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 3px;
-      }
-
-      .footer-shell .columns {
-        align-items: center;
-        margin-bottom: 0;
-      }
-
-      .footer-shell .column.has-text-right {
-        display: flex !important;
-        justify-content: flex-end !important;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
-      @media screen and (max-width: 768px) {
-        .hero-box {
-          padding: 2rem 1.25rem;
-        }
-
-        .section-shell {
-          padding: 1.2rem;
-        }
-
-        .hero-title {
-          font-size: 2.1rem;
-        }
-
-        .section-title {
-          font-size: 1.8rem;
-        }
-
-        .about-photo-wrap {
-          min-height: 0;
-        }
-
-        .about-photo {
-          max-height: 360px;
-        }
-
-        .button-primary,
-        .button-secondary {
-          width: 100%;
-          margin-bottom: 0.75rem;
-        }
-
-        .footer-shell .columns {
-          display: block;
-        }
-
-        .footer-shell .column,
-        .footer-shell .column.has-text-right {
-          display: block !important;
-          width: 100%;
-          text-align: left !important;
-          justify-content: flex-start !important;
-        }
-
-        .footer-shell .column.has-text-right {
-          margin-top: 0.85rem;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
     <section class="section py-5">
@@ -693,6 +151,53 @@
       </div>
     </section>
 
+    <section class="section pt-0" aria-labelledby="gallery-title">
+      <div class="container is-max-desktop">
+        <div class="has-text-centered mb-5">
+          <span class="badge">Our work</span>
+          <h2 id="gallery-title" class="section-title mt-4">Clean spaces, happy places</h2>
+        </div>
+
+        <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Commercial cleaning gallery" tabindex="0">
+          <div class="gallery-frame">
+            <figure class="gallery-slide" aria-roledescription="slide" aria-label="1 of 4">
+              <img class="gallery-image" src="images/clinic-image.jpeg" alt="A bright, clean clinic interior" loading="lazy">
+              <figcaption class="gallery-caption">Clinic cleaning</figcaption>
+            </figure>
+            <figure class="gallery-slide" aria-roledescription="slide" aria-label="2 of 4" hidden>
+              <img class="gallery-image" src="images/coffee-shop-image.jpeg" alt="A welcoming, clean coffee shop interior" loading="lazy">
+              <figcaption class="gallery-caption">Coffee shop cleaning</figcaption>
+            </figure>
+            <figure class="gallery-slide" aria-roledescription="slide" aria-label="3 of 4" hidden>
+              <img class="gallery-image" src="images/office-image.jpeg" alt="A tidy, clean office interior" loading="lazy">
+              <figcaption class="gallery-caption">Office cleaning</figcaption>
+            </figure>
+            <figure class="gallery-slide" aria-roledescription="slide" aria-label="4 of 4" hidden>
+              <img class="gallery-image" src="images/restaurant-image.jpeg" alt="A clean restaurant dining area" loading="lazy">
+              <figcaption class="gallery-caption">Restaurant cleaning</figcaption>
+            </figure>
+          </div>
+          <div class="gallery-controls">
+            <button class="button is-rounded gallery-arrow" type="button" data-gallery-previous aria-label="Show previous image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+            </button>
+            <div class="gallery-pagination">
+              <div class="gallery-dots" role="group" aria-label="Choose an image">
+                <button class="gallery-dot" type="button" aria-label="Show image 1" aria-current="true"></button>
+                <button class="gallery-dot" type="button" aria-label="Show image 2" aria-current="false"></button>
+                <button class="gallery-dot" type="button" aria-label="Show image 3" aria-current="false"></button>
+                <button class="gallery-dot" type="button" aria-label="Show image 4" aria-current="false"></button>
+              </div>
+              <span class="gallery-count" aria-live="polite" aria-atomic="true">01 / 04</span>
+            </div>
+            <button class="button is-rounded gallery-arrow" type="button" data-gallery-next aria-label="Show next image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section pt-0">
       <div class="container is-max-desktop">
         <div class="section-shell">
@@ -757,5 +262,6 @@
         </div>
       </div>
     </footer>
+    <script src="js/carousel.js" defer></script>
   </body>
 </html>
