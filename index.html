@@ -161,19 +161,27 @@
         <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Commercial cleaning gallery" tabindex="0">
           <div class="gallery-frame">
             <figure class="gallery-slide" aria-roledescription="slide" aria-label="1 of 4">
-              <img class="gallery-image" src="images/clinic-image.jpeg" alt="A bright, clean clinic interior" loading="lazy">
+              <button class="gallery-image-button" type="button" aria-label="Open clinic cleaning image full screen">
+                <img class="gallery-image" src="images/clinic-image.jpeg" alt="A bright, clean clinic interior" loading="lazy">
+              </button>
               <figcaption class="gallery-caption">Clinic cleaning</figcaption>
             </figure>
             <figure class="gallery-slide" aria-roledescription="slide" aria-label="2 of 4" hidden>
-              <img class="gallery-image" src="images/coffee-shop-image.jpeg" alt="A welcoming, clean coffee shop interior" loading="lazy">
+              <button class="gallery-image-button" type="button" aria-label="Open coffee shop cleaning image full screen">
+                <img class="gallery-image" src="images/coffee-shop-image.jpeg" alt="A welcoming, clean coffee shop interior" loading="lazy">
+              </button>
               <figcaption class="gallery-caption">Coffee shop cleaning</figcaption>
             </figure>
             <figure class="gallery-slide" aria-roledescription="slide" aria-label="3 of 4" hidden>
-              <img class="gallery-image" src="images/office-image.jpeg" alt="A tidy, clean office interior" loading="lazy">
+              <button class="gallery-image-button" type="button" aria-label="Open office cleaning image full screen">
+                <img class="gallery-image" src="images/office-image.jpeg" alt="A tidy, clean office interior" loading="lazy">
+              </button>
               <figcaption class="gallery-caption">Office cleaning</figcaption>
             </figure>
             <figure class="gallery-slide" aria-roledescription="slide" aria-label="4 of 4" hidden>
-              <img class="gallery-image" src="images/restaurant-image.jpeg" alt="A clean restaurant dining area" loading="lazy">
+              <button class="gallery-image-button" type="button" aria-label="Open restaurant cleaning image full screen">
+                <img class="gallery-image" src="images/restaurant-image.jpeg" alt="A clean restaurant dining area" loading="lazy">
+              </button>
               <figcaption class="gallery-caption">Restaurant cleaning</figcaption>
             </figure>
           </div>
@@ -194,6 +202,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
             </button>
           </div>
+          <dialog class="gallery-lightbox" aria-label="Full-screen image viewer">
+            <button class="gallery-lightbox-close" type="button" aria-label="Close full-screen image">&times;</button>
+            <img class="gallery-lightbox-image" alt="">
+          </dialog>
         </div>
       </div>
     </section>

@@ -7,8 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const previousButton = gallery.querySelector('[data-gallery-previous]');
     const nextButton = gallery.querySelector('[data-gallery-next]');
     const counter = gallery.querySelector('.gallery-count');
+    const lightbox = gallery.querySelector('.gallery-lightbox');
+    const lightboxImage = gallery.querySelector('.gallery-lightbox-image');
+    const lightboxCloseButton = gallery.querySelector('.gallery-lightbox-close');
 
-    if (slides.length === 0 || dots.length !== slides.length || !previousButton || !nextButton || !counter) {
+    if (slides.length === 0 || dots.length !== slides.length || !previousButton || !nextButton || !counter || !lightbox || !lightboxImage || !lightboxCloseButton) {
       return;
     }
 
@@ -36,6 +39,36 @@ document.addEventListener('DOMContentLoaded', function () {
       dot.addEventListener('click', function () {
         showSlide(index);
       });
+    });
+
+    slides.forEach(function (slide) {
+      const imageButton = slide.querySelector('.gallery-image-button');
+      const image = slide.querySelector('.gallery-image');
+
+      if (!imageButton || !image) {
+        return;
+      }
+
+      imageButton.addEventListener('click', function () {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.showModal();
+      });
+    });
+
+    lightboxCloseButton.addEventListener('click', function () {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+
+    lightbox.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      lightbox.close();
     });
 
     gallery.addEventListener('keydown', function (event) {
